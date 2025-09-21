@@ -1,10 +1,20 @@
-# My Personal Project
+# VanEx
+  The Vancouver Explorer app will help users (especially newcomer and/or tourists) to make a list of their favorite spots like 
+  cafes, parks, shops, and events in Vancouver and display them on a board - *TravelBoard*.
+  Users can add these (visited) locations with a name, photo(?), category, pricing and also add ratings. 
+  Users can also add locations that they would like to visit. 
+  The app would also give recommendations about similar spots using the ratings and pricing. 
 
-## A subtitle
+## Vancouver Explorer - a personalized travel planning app for tourists in Vancouver
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+As a user:
+- I want to be able to **add** a location to my Travel board
+- I want to be able to **view** the list of locations in my Travel board
+- I want to be able to **mark** a location as visited in my Travel board
+- I want to be able to **remove** a location from my Travel board
+- I want to be able to **view** the number of places I have visited and the number of places I need to visit
+- I want to be able to **select** a location in my TravelBoard and view it in detail (show photo, category, pricing)
+- I want to be able to **select** a location in my TravelBoard and rate it on a scale of 1-5 stars
+- I want to be able to **view** other places with similar pricing and ratings
 
 An example of text with **bold** and *italic* fonts.  
