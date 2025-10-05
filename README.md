@@ -15,5 +15,6 @@
 - As a user, I want to be able to **view** the number of places I have visited and the number of places I need to visit
 - As a user, I want to be able to **select** a location in my TravelBoard and view it in detail (show photo, category, pricing)
 - As a user, I want to be able to **select** a location in my TravelBoard and rate it on a scale of 1-5 stars
+
 - As a user, I want to be able to **view** a list of names of the locations in my travel board
 An example of text with **bold** and *italic* fonts.  
