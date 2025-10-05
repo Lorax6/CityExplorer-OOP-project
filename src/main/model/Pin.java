@@ -9,35 +9,36 @@ public class Pin {
 
     // REQUIRES: non-empty string for name, Enum type Category
     // EFFECTS: Constructs a location with name, category and not visited
-    public Pin(String name, Category category){
-            //stub
+    public Pin(String name, Category category) {
+        this.name = name;
+        this.category = category;
     }
 
-    public String getName(){
-        
-    }
-    
-    public void setPricing(int pricing){
-        
+    public String getName() {
+        return name;
     }
 
-    public int getPricing(){
-       
+    public void setPricing(int pricing) {
+        this.pricing = pricing;
     }
 
-    public void setVisitied(boolean visited){
-        
+    public int getPricing() {
+        return pricing;
     }
 
-    public boolean getVisited(){
-        
+    public void setVisitied(boolean visited) {
+        this.hasVisited = visited;
     }
 
-    public void setCategory(Category type){
-       
+    public boolean getVisited() {
+        return hasVisited;
     }
 
-    public Category getCategory(){
-        
+    public void setCategory(Category type) {
+        this.category = type;
+    }
+
+    public Category getCategory() {
+        return category;
     }
 }
