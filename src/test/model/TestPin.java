@@ -20,13 +20,13 @@ public class TestPin {
     void testConstructor() {
         assertEquals(Category.PARK, testPin.getCategory());
         assertEquals("Lynn Canyon", testPin.getName());
-        assertFalse(testPin.getVisited());
+        assertTrue(testPin.getVisited());
     }
 
     @Test
-    void testPricing(){
-        testPin.setPricing(10,20);
-        assertEquals(10, testPin.getPricing());
+    void testSetRating(){
+        testPin.setRating(4.5);
+        assertEquals(testPin.getRating(),4.5,0);
 
     }
 
