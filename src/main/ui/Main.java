@@ -1,7 +1,10 @@
 package ui;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Welcome to my project!");
+    public static void main(String[] args) {
+        System.out.println("Welcome aboard to VanEx! Start by adding locations to your TravelBoard.");
+        new VanExApp();
     }
+
+  
 }
