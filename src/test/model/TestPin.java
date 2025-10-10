@@ -13,7 +13,7 @@ public class TestPin {
 
     @BeforeEach
     void runBefore() {
-        testPin = new Pin("Lynn Canyon", Category.PARK);
+        testPin = new Pin("Lynn Canyon", Category.PARK,true);
     }
 
     @Test
@@ -25,7 +25,7 @@ public class TestPin {
 
     @Test
     void testPricing(){
-        testPin.setPricing(10);
+        testPin.setPricing(10,20);
         assertEquals(10, testPin.getPricing());
 
     }
