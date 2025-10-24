@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistance.Writeable;
+
 //Represents a location/ pin on a map with attributes name,rating, category and visited status
-public class Pin {
+public class Pin implements Writeable {
     private String name;
     private double rating;
     private Category category;
@@ -44,5 +48,17 @@ public class Pin {
 
     public double getRating() {
         return rating;
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        JSONObject json = new JSONObject();
+        json.put("name",name);
+        json.put("category", category);
+        json.put("rating",rating);
+        json.put("hasVisited", hasVisited);
+        return json;
     }
 }
