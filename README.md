@@ -14,6 +14,8 @@
 - As a user, I want to be able to **get** locations from a specific category
 - As a user, I want to be able to **mark** a location as visited in my Travel board
 - As a user, I want to be able to **remove** a location from my Travel board
+- As a user, I want to be able to **save** my data to a file
+- As a user, I want to be able to **load** my data reload that state from saved file and resume exactly where I left off at some earlier time
 - As a user, I want to be able to **view** the number of places I have visited and the number of places I need to visit
 - As a user, I want to be able to **select** a location in my TravelBoard and view it in detail (show photo, category, pricing)
 
