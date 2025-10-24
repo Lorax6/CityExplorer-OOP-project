@@ -1,0 +1,23 @@
+{
+    "locations": [
+         {
+            "hasVisited": true,
+            "name": "paris baguette",
+            "rating": 0,
+            "category": "CAFE"
+        },
+        {
+            "hasVisited": false,
+            "name": "white spot",
+            "rating": 2.0,
+            "category": "RESTAURANT"
+        },
+        {
+            "hasVisited": false,
+            "name": "Nitobe Garden",
+            "rating": 5,
+            "category": "PARK"
+        }
+    ],
+    "name": "Mia's wishlist"
+}

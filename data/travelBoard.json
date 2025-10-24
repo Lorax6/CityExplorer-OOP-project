@@ -1,0 +1,29 @@
+{
+    "name": "Kevin's travelBoard",
+    "locations": [
+        {
+            "hasVisited": true,
+            "name": "paris baguette",
+            "rating": 4,
+            "category": "CAFE"
+        },
+        {
+            "hasVisited": true,
+            "name": "white spot",
+            "rating": 0,
+            "category": "RESTAURANT"
+        },
+        {
+            "hasVisited": true,
+            "name": "lynn cayon",
+            "rating": 0,
+            "category": "PARK"
+        },
+        {
+            "hasVisited": false,
+            "name": "stanley park",
+            "rating": 0,
+            "category": "PARK"
+        }
+    ]
+}

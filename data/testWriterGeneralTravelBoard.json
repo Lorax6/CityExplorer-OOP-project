@@ -1,0 +1,17 @@
+{
+    "name": "My board",
+    "locations": [
+        {
+            "hasVisited": false,
+            "name": "Nitobe Garden",
+            "rating": 0,
+            "category": "PARK"
+        },
+        {
+            "hasVisited": true,
+            "name": "Paris Baguette",
+            "rating": 4.5,
+            "category": "CAFE"
+        }
+    ]
+}
