@@ -6,16 +6,34 @@ import java.util.Scanner;
 import model.TravelBoard;
 import model.Category;
 import model.Pin;
+import persistance.JsonReader;
+import persistance.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 
 //VanEx application that asks the user for input, heavily referenced TellerApp.java for console interaction
+//REFERENCED CODE FROM JsonSerializationDemo
+
 public class VanExApp {
 
-    private TravelBoard tb; 
+    private static final String JSON_STORE = "./data/travelBoard.json";
     private Scanner input;
-    private List<Pin> locations;
+    private TravelBoard tb; 
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
-    //EFFECTS: runs the VanEx application
+    //EFFECTS: constructs travel board & runs the VanEx application
     public VanExApp() {
+        input = new Scanner(System.in);
+        tb = new TravelBoard("Kevin's travelBoard");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runVanEx();
     }
 
@@ -25,8 +43,7 @@ public class VanExApp {
 
         boolean continueExploring = true;
         String choice = null;
-
-        init();
+        input = new Scanner(System.in);
 
         while (continueExploring) {
             displayMenu();
@@ -40,7 +57,20 @@ public class VanExApp {
             }
         }
 
+    }
 
+    //EFFECTS: displays menu of options to user
+    private void displayMenu() {
+        System.out.println("\n Select from:");
+        System.out.println("\ta -> add a location");
+        System.out.println("\tp -> print locations");
+        System.out.println("\tc -> get a location from specific category");
+        System.out.println("\tr -> set a rating for an existing location \n");
+
+        System.out.println("\ts -> save travel board to file");
+        System.out.println("\tl -> load travel board from file \n");
+
+        System.out.println("\tq -> quit");
     }
 
     //MODIFIES: this
@@ -48,77 +78,58 @@ public class VanExApp {
     private void processesInputs(String choice) {
         if (choice.equals("a")) {
             addLocation();
-        } else if (choice.equals("g")) {
-            getLocations();
-        } else if (choice.equals("t")) {
-            getLocationOfType();
+        } else if (choice.equals("p")) {
+            printLocations();
+        } else if (choice.equals("c")) {
+            printLocationOfType();
         } else if (choice.equals("r")) {
             setRating();
+        } else if (choice.equals("s")) {
+            saveTravelBoard();
+        } else if (choice.equals("l")) {
+            loadTravelBoard();
         } else {
             System.out.println("Selection not valid");
         }
     }
 
     //MODIFIES: this
-    //EFFECTS: initializes a travel board
-    private void init() {
-
-        tb = new TravelBoard();
-        input = new Scanner(System.in);
-
-    }
-
-    //EFFECTS: displays menu of options to user
-    private void displayMenu() {
-        System.out.println("\n Select from:");
-        System.out.println("\ta -> add a location");
-        System.out.println("\tg -> get locations");
-        System.out.println("\tt -> get a location from specific category");
-        System.out.println("\tr -> set a rating for an existing location \n");
-        System.out.println("\tq -> quit");
-    }
-
-
-    //MODIFIES: this
-    //EFFECTS: adds a location to the travelBoard
+    //EFFECTS: prompt user for name and category of location and adds to the travelBoard
     private void addLocation() {
 
-        System.out.println("Enter the name of the location: ");
+        Category category = readCategory();
+        System.out.println("Please enter the name of your location: ");
         input.nextLine();
         String name = input.nextLine();
+        System.out.println(" \n Have you already visited this place?");
+        System.out.println("Enter 'T' if you have 'F' if you haven't but would like to visit in the future");
 
-        displayCategory();
-        System.out.println("Enter the category of the location: ");
+        String visited = input.next();
 
-        String type = input.next();
-        type = type.toLowerCase();
+        boolean hasVisited = visited.equalsIgnoreCase("t");
 
-        System.out.println("Enter 'v' if you have already visited this place.");
-        System.out.println("Enter 'w' if you would like to add it to your wishlist.");
+        Pin p  = new Pin(name, category, hasVisited);
+        tb.addLocation(p);
+    }
 
-        String list = input.next();
-        list = list.toLowerCase();
+    //EFFCTS: prompts user to select category and returns it
+    private Category readCategory() {
+        System.out.println("Please select a category for your location");
 
-        Category category = getCategory(type);
-
-        if (tb.addLocation(name, category, list)) {
-            System.out.println("Location: " + name + " has been added to your board!");
-        } else {
-            System.out.println("Error!");
+        int menuLabel = 1;
+        for (Category c: Category.values()) {
+            System.out.println(menuLabel + ": " + c);
+            menuLabel++;
         }
 
+        int menuSelection = input.nextInt();
+        return Category.values() [menuSelection - 1 ];
     }
 
     //EFFECTS: displays all the locations of the given list with name,Category and rating
-    private void getLocations() {
-         
-        System.out.println("Enter 'v' if you would like to get a list of locations you visited.");
-        System.out.println("Enter 'w' if you would like to get locations from your wishlist");
-
-        String list = input.next();
-        list = list.toLowerCase();
-
-        locations = tb.getLocations(list);
+    private void printLocations() {
+                 
+        List<Pin> locations = tb.getLocations();
 
         if (!locations.isEmpty()) {
             for (Pin p:locations) {
@@ -126,31 +137,17 @@ public class VanExApp {
                             + p.getCategory() + " Rating: " + p.getRating());
             }
         } else {
-            System.out.println("No locations in this list!");
+            System.out.println("No locations added.");
         }
 
     }
 
     //EFFECTS: displays the locations in a specific category
-    private void getLocationOfType() {
+    private void printLocationOfType() {
+        
+        Category category = readCategory();
 
-        System.out.println("Enter the category of the locations: ");
-
-        displayCategory();
-
-        String type = input.next();
-        type = type.toLowerCase();
-
-        Category category = getCategory(type);
-
-        System.out.println("Enter 'v' if you would like to get a list of locations you visited.");
-        System.out.println("Enter 'w' if you would like to get locations from your wishlist");
-
-        String list = input.next();
-        list = list.toLowerCase();
-
-        locations = tb.getLocations(list);
-
+        List<Pin> locations = tb.getLocations();
         if (!locations.isEmpty()) {
             for (Pin p: locations) {
                 if (p.getCategory().equals(category)) {
@@ -160,7 +157,7 @@ public class VanExApp {
             }
         } else {
             System.out.println("No locations in this category!");
-        }
+        } 
 
     }
 
@@ -168,20 +165,14 @@ public class VanExApp {
     //EFFECTS: sets rating for a specific location
     private void setRating() {
 
-        System.out.println("In which list would like to record your rating? ");
-        System.out.println("Enter 'v' for locations you visited.");
-        System.out.println("Enter 'w' for locations from your wishlist");
-
-        String list = input.next();
-
         System.out.println("Enter the location you want to set the rating for: ");
         input.nextLine();
         String loc = input.nextLine();
 
-        System.out.println("Enter your rating: ");
+        System.out.println("Enter a rating between 0 and 5: ");
         double rating = input.nextDouble();
 
-        if (tb.setRating(loc, rating, list)) {
+        if (tb.setRating(loc, rating)) {
             System.out.println("Set rating: " + rating + " for " + loc);
         } else {
             System.out.println("Unable to set rating. Please try again");
@@ -189,48 +180,27 @@ public class VanExApp {
 
 
     }
-
-    //EFFECTS: displays all the Categories for the user to choose from
-    private void displayCategory() {
-        System.out.println("Categories: ");
-        System.out.println("\tc -> CAFE");
-        System.out.println("\tr -> RESTAURANT");
-        System.out.println("\tb -> BEACH");
-        System.out.println("\tp -> PARK");
-        System.out.println("\te -> EVENT");
-        System.out.println("\to -> OTHER");
+    
+    // EFFECTS: saves travelBoard to file
+    private void saveTravelBoard() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(tb);
+            jsonWriter.close();
+            System.out.println("Saved " + tb.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
-    //EFFECTS: returns the category corresponding to the input
-    private Category getCategory(String type) {
-        Category category = null;
-
-        switch (type) {
-            case "c":
-                category = Category.CAFE;
-                break;
-                
-            case "r":
-                category = Category.RESTUARANT;
-                break;
-
-            case "b":
-                category = Category.BEACH;
-                break;
-
-            case "e":
-                category = Category.EVENT;
-                break;
-
-            case "p":
-                category = Category.PARK;
-                break;
-
-            case "o":
-                category = Category.OTHER;
-                break;
+    // MODIFIES: this
+    // EFFECTS: loads travel board from file
+    private void loadTravelBoard() {
+        try {
+            tb = jsonReader.read();
+            System.out.println("Loaded " + tb.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
-
-        return category;
     }
 }
