@@ -3,27 +3,63 @@
     "locations": [
         {
             "hasVisited": true,
-            "name": "paris baguette",
-            "rating": 4,
+            "name": "blenz",
+            "rating": 0,
             "category": "CAFE"
         },
         {
-            "hasVisited": true,
+            "hasVisited": false,
+            "name": "waves",
+            "rating": 0,
+            "category": "CAFE"
+        },
+        {
+            "hasVisited": false,
             "name": "white spot",
             "rating": 0,
             "category": "RESTAURANT"
         },
         {
+            "hasVisited": false,
+            "name": "the keg",
+            "rating": 0,
+            "category": "RESTAURANT"
+        },
+        {
             "hasVisited": true,
-            "name": "lynn cayon",
+            "name": "lynn canyon",
             "rating": 0,
             "category": "PARK"
         },
         {
-            "hasVisited": false,
+            "hasVisited": true,
             "name": "stanley park",
             "rating": 0,
             "category": "PARK"
+        },
+        {
+            "hasVisited": true,
+            "name": "kitsilano beach",
+            "rating": 3,
+            "category": "BEACH"
+        },
+        {
+            "hasVisited": true,
+            "name": "shawn mendes concert",
+            "rating": 4.8,
+            "category": "EVENT"
+        },
+        {
+            "hasVisited": false,
+            "name": "joji concert",
+            "rating": 0,
+            "category": "EVENT"
+        },
+        {
+            "hasVisited": false,
+            "name": "las vegas",
+            "rating": 5,
+            "category": "OTHER"
         }
     ]
 }
