@@ -5,6 +5,8 @@ import org.json.JSONObject;
 import persistance.Writeable;
 
 //Represents a location/ pin on a map with attributes name,rating, category and visited status
+//REFERENCED CODE FROM JsonSerializationDemo
+
 public class Pin implements Writeable {
     private String name;
     private double rating;
@@ -13,6 +15,7 @@ public class Pin implements Writeable {
 
     // REQUIRES: non-empty string for name
     // EFFECTS: Constructs a location with name, category, visited status and a rating of 0
+
     public Pin(String name, Category category, boolean visited) {
 
         this.name = name;
@@ -26,7 +29,7 @@ public class Pin implements Writeable {
         return name;
     }
 
-    public void setVisitied(boolean visited) {
+    public void setVisited(boolean visited) {
         this.hasVisited = visited;
     }
 
