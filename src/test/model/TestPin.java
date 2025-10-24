@@ -1,7 +1,7 @@
 package model;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -24,23 +24,23 @@ public class TestPin {
     }
 
     @Test
-    void testSetRating(){
+    void testSetRating() {
         testPin.setRating(4.5);
         assertEquals(testPin.getRating(),4.5,0);
 
     }
 
     @Test
-    void testSetCategory(){
-        testPin.setCategory(Category.RESTUARANT);
-        assertEquals(Category.RESTUARANT, testPin.getCategory());
+    void testSetCategory() {
+        testPin.setCategory(Category.RESTAURANT);
+        assertEquals(Category.RESTAURANT, testPin.getCategory());
     }
 
     @Test
-    void testSetVisited(){
-        testPin.setVisitied(true);
+    void testSetVisited() { 
+        testPin.setVisited(true);
         assertEquals(true, testPin.getVisited());
-        testPin.setVisitied(true);
+        testPin.setVisited(true);
         assertEquals(true, testPin.getVisited());
     }
 }
