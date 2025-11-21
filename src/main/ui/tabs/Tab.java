@@ -13,17 +13,21 @@ public class Tab extends JPanel {
 
     //REQUIRES: VanExUI controller that hold this tab
     public Tab(VanExUI controller){
-        //stub
+        this.controller = controller;
     }
 
     //EFFECTS: creates and returns row with button included
     public JPanel formatButtonRow(JButton b) {
-        //stub
+        JPanel p = new JPanel();
+        p.setLayout(new FlowLayout());
+        p.add(b);
+
+        return p;
     }
 
     //EFFECTS: returns the VanExUI controller for this tab
     public VanExUI getController() {
-        //stub
+        return controller;
     }
 
 
