@@ -6,7 +6,9 @@ public enum ButtonNames {
     REMOVELOCATION("Remove location"),
     SETRATING("set rating"), //TBD
     LOCATIONTYPE("Location type"),
-    STATS("Get stats");
+    STATS("Get stats"),
+    NEXTSTOP("Your next stop!");
+    
     private final String name;
 
     //EFFECTS: constructs a buttonName with given name
