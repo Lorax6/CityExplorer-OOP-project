@@ -12,7 +12,7 @@ public class Tab extends JPanel {
     private final VanExUI controller;
 
     //REQUIRES: VanExUI controller that hold this tab
-    public Tab(VanExUI controller){
+    public Tab(VanExUI controller) {
         this.controller = controller;
     }
 
@@ -29,6 +29,7 @@ public class Tab extends JPanel {
     public VanExUI getController() {
         return controller;
     }
+
 
 
 }
