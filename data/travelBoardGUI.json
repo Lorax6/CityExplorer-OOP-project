@@ -1,0 +1,23 @@
+{
+    "name": "Tia's travelBoard",
+    "locations": [
+        {
+            "hasVisited": true,
+            "name": "waves coffe",
+            "rating": 6,
+            "category": "CAFE"
+        },
+        {
+            "hasVisited": true,
+            "name": "blue chip",
+            "rating": 10,
+            "category": "CAFE"
+        },
+        {
+            "hasVisited": true,
+            "name": "canada place",
+            "rating": 5,
+            "category": "OTHER"
+        }
+    ]
+}
