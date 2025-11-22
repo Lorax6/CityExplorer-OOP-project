@@ -1,9 +1,12 @@
 package ui.tabs;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -25,13 +28,9 @@ import model.Pin;
 import ui.ButtonNames;
 import ui.VanExUI;
 
-public class CreateTab extends Tab{
+public class CreateTab extends Tab {
 
-    private static final int CENTER = SwingConstants.CENTER;
-    private static final int TOP = SwingConstants.TOP;
-
-
-    private JLabel ratingValueLabel;
+    private JLabel ratingValueLabel;    
     private JTextField nameField;
     private JComboBox<Category> categoryBox;
     private JRadioButton yesButton;
@@ -39,49 +38,159 @@ public class CreateTab extends Tab{
     private JSlider ratingSlider;
     private JLabel statusLabel;
 
-
+    //MODIFIES: this
     //EFFECTS: creates create tab with buttons to add a location
     public CreateTab(VanExUI controller) {
         super(controller);
-        //placeCreateButtons();
-
-        //JTabbedPane tabbedPane = new JTabbedPane();
-        //setLayout(new GridLayout(4,1));
-        //this.add(createAddButton());
-
+        this.add(addToPanel());
     }
 
-    // EFFECTS: adds the individual components to a panel
-    public JPanel addPanel() {
-        return null;
+    // EFFECTS: adds the individual components to panel
+    private JPanel addToPanel() {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.add(locationDetails());
+        return panel;
     }
 
-    // EFFECTS: gets the name,cateogry and visited status of the location
-    public JPanel locationDetails() {
-        return null;
+    //MODIFIES: this
+    // EFFECTS: gets the name,cateogry and visited status of the location 
+    private JPanel locationDetails() {
+        JPanel locationPanel = new JPanel();
+        locationPanel.setLayout(new BoxLayout(locationPanel, BoxLayout.Y_AXIS)); 
+
+        JLabel title = new JLabel("Add New Location");
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        locationPanel.add(title);
+
+        locationPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        JLabel name = new JLabel("Name: ");
+        name.setAlignmentX(Component.CENTER_ALIGNMENT);
+        locationPanel.add(name);
+        nameField = new JTextField(20);
+        locationPanel.add(nameField);
+
+        locationPanel.add(categoryPanel());
+        locationPanel.add(visitedPanel());
+
+        locationPanel.add(makeRatingSlider());
+
+        statusLabel = new JLabel(" ");
+        locationPanel.add(placeAddButton());
+       
+        statusLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        locationPanel.add(statusLabel);
+
+        return locationPanel;
     }
 
+    //MODIFIES: this
+    //EFFECTS: constructs a category panel with all the different categories 
+    private JPanel categoryPanel() {
+
+        JPanel categoryPanel = new JPanel();
+        JLabel category = new JLabel("Category: ");
+        category.setAlignmentX(Component.CENTER_ALIGNMENT);
+        categoryPanel.add(category);
+
+        categoryBox = new JComboBox<>(Category.values());
+        categoryBox.setPreferredSize(new Dimension(70,25));
+        categoryPanel.add(categoryBox);
+
+        return categoryPanel;
+    }
+    
+    // MODIFIES: this
+    //EFFECTS: adds buttons to determine if a location is visited or not
+    private JPanel visitedPanel() {
+        JPanel visitedPanel = new JPanel();
+        JLabel visited = new JLabel("Visited?");
+        visited.setAlignmentX(LEFT_ALIGNMENT);
+        setRadioButtons();
+        visitedPanel.add(visited);
+        visitedPanel.add(yesButton);
+        visitedPanel.add(noButton);
+        return visitedPanel;
+    }
+    // MODIFIES: this
     // EFFECTS: set radio buttons for visited/not visted 
-    public void setRadioButtons() {
-        //stub
+    private void setRadioButtons() {
+        ButtonGroup visitedButtonGroup = new ButtonGroup();
+        yesButton = new JRadioButton("Yes");
+        noButton = new JRadioButton("No (Wishlist)");
+        visitedButtonGroup.add(yesButton);
+        visitedButtonGroup.add(noButton);
+        yesButton.setSelected(true);
     }
 
+    // MODIFIES: this
     //EFFECTS: adds a slider with rating of the visited location
-    public void makeRatingSlider() {
-        //stub
+    private JPanel makeRatingSlider() {
+        JPanel ratingPanel = new JPanel();
+
+        JLabel rating = new JLabel("Rating: ");
+        ratingSlider = new JSlider(0,10,0);
+        ratingSlider.setMajorTickSpacing(2);
+        ratingSlider.setMinorTickSpacing(1);
+        ratingSlider.setPaintTicks(true);
+        ratingSlider.setPaintLabels(true);
+        ratingSlider.setPreferredSize(new Dimension(200,50));
+        ratingSlider.addChangeListener(new RatingSliderListener());
+
+        ratingPanel.add(rating);
+        ratingPanel.add(ratingSlider);
+
+        return ratingPanel;
     }
 
+
+    // MODIFIES: this
+    //EFFECTS: adds add location button to the main panel and adds a new location to the travel board
+    private JButton placeAddButton() {
+        JButton addBtn = new JButton("Add Location");
+        addBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        addBtn.addActionListener(e -> handleAddLocation());
+        return addBtn;
+    }
+    
+    // MODIFIES: this
+    //EFFECTS: notifies the user that location has been added to confirm when add location is clicked
+    private void handleAddLocation() {
+        String name = nameField.getText().trim();
+        if (name.isEmpty()) {
+            statusLabel.setText("Please enter a name");
+        }
+
+        Pin newPin = createPin();
+        boolean success = getController().getTravelBoard().addLocation(newPin);
+        
+        if (success) {
+            System.out.println("Added location.");
+            successMessage(newPin);
+        } else {
+            statusLabel.setText("Location already exists!");
+        }
+       
+    }
+
+    // MODIFIES: this
     //EFFECTS: makes a pin with the given user input
     private Pin createPin() {
-        return null;
+        Category cat = (Category) categoryBox.getSelectedItem();
+        boolean vis = yesButton.isSelected();
+        double rating = ratingSlider.getValue();
+
+        Pin newPin = new Pin(nameField.getText().trim(), cat, vis);
+        newPin.setRating(rating);
+        return newPin;
+
     }
 
-    //EFFECTS: tells the user that location has been added to confirm
-    private void handleSuccess(Pin newPin) {
-
+    //EFFECTS: prints out success message if location is added to travel board
+    private void successMessage(Pin newPin) {
+        statusLabel.setText("Added: " + newPin.getName() + " with rating " + newPin.getRating());
     }
-
-
 
     //listener for rating slider to update the rating value
     private class RatingSliderListener implements ChangeListener {
@@ -96,92 +205,4 @@ public class CreateTab extends Tab{
         }
     }
     
-    
-
-    //EFFECTS: creates add location, set rating and category for each location 
-    // private void placeCreateButtons(){
-    //     JPanel panel = new JPanel();
-
-    //     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-
-    //     JLabel title = new JLabel("Add New Location");
-    //     panel.add(title);
-    // }
-
-    /*private JPanel createAddButton() {
-        JPanel panel = new JPanel();
-
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        
-        JLabel title = new JLabel("Add New Location");
-        panel.add(title);
-        
-       
-        JPanel namePanel = new JPanel();
-        namePanel.add(new JLabel("Name:"));
-
-        JTextField nameField = new JTextField(20);
-        namePanel.add(nameField);
-        panel.add(namePanel);
-        
-       
-        JPanel categoryPanel = new JPanel();
-        categoryPanel.add(new JLabel("Category:"));
-        JComboBox<Category> categoryBox = new JComboBox<>(Category.values());
-        categoryPanel.add(categoryBox);
-        panel.add(categoryPanel);
-        
-    
-        JPanel visitedPanel = new JPanel();
-        visitedPanel.add(new JLabel("Visited?"));
-        JRadioButton yesButton = new JRadioButton("Yes");
-        JRadioButton noButton = new JRadioButton("No (Wishlist)");
-        ButtonGroup visitedGroup = new ButtonGroup();
-        visitedGroup.add(yesButton);
-        visitedGroup.add(noButton);
-        noButton.setSelected(true);
-        
-        visitedPanel.add(yesButton);
-        visitedPanel.add(noButton);
-        panel.add(visitedPanel);
-        
-        // Add button
-        JButton addButton = new JButton("Add Location");
-        addButton.setHorizontalAlignment(CENTER);
-        addButton.setVerticalAlignment(TOP);
-        panel.add(addButton);
-        
-        // Status label
-        JLabel statusLabel = new JLabel(" ");
-        panel.add(statusLabel);
-        
-        // Button action
-        addButton.addActionListener(e -> {
-            String name = nameField.getText().trim();
-            if (name.isEmpty()) {
-                statusLabel.setText("Please enter a name");
-                return;
-            }
-            
-            Category category = (Category) categoryBox.getSelectedItem();
-            boolean visited = yesButton.isSelected();
-            
-            Pin newPin = new Pin(name, category, visited);
-            boolean success = getController().getTravelBoard().addLocation(newPin);
-            
-            if (success) {
-                statusLabel.setText("Added: " + name);
-                nameField.setText("");
-            } else {
-                statusLabel.setText("Location already exists!");
-            }
-        });
-        
-        return panel;
-
-    }  */
-
-    
-
-
 }
