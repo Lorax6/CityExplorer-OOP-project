@@ -113,8 +113,10 @@ public class CreateTab extends Tab {
         visitedPanel.add(noButton);
         return visitedPanel;
     }
+
     // MODIFIES: this
     // EFFECTS: set radio buttons for visited/not visted 
+    
     private void setRadioButtons() {
         ButtonGroup visitedButtonGroup = new ButtonGroup();
         yesButton = new JRadioButton("Yes");
@@ -153,7 +155,7 @@ public class CreateTab extends Tab {
         addBtn.addActionListener(e -> handleAddLocation());
         return addBtn;
     }
-    
+
     // MODIFIES: this
     //EFFECTS: notifies the user that location has been added to confirm when add location is clicked
     private void handleAddLocation() {
