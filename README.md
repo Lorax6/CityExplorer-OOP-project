@@ -19,5 +19,11 @@
 - As a user, I want to be able to **view** the number of places I have visited and the number of places I need to visit
 - As a user, I want to be able to **select** a location in my TravelBoard and view it in detail (show photo, category, pricing)
 
+# Instructions for End User
 
-An example of text with **bold** and *italic* fonts.  
+- You can view the panel that displays the locations that have already been added to the travel board by clicking on the board tab on the left
+- You can add a location to the travel board by navigating to the create tab and inputting alll the required fields and click add location
+- You can filter the location by category navigating to the board tab and selecting a specific category
+- You can locate my visual component by clicking the "Your next stop!" button
+- You can save the state of my application by clicking the save button in the home tab
+- You can reload the state of my application by clicking the load button in the home tab
