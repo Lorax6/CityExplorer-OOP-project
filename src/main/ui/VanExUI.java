@@ -20,8 +20,8 @@ public class VanExUI extends JFrame {
     public static final int CREATE_TAB_INDEX = 1;
     public static final int BOARD_TAB_INDEX = 2;
 
-    public static final int WIDTH = 900;
-    public static final int HEIGHT = 600;
+    public static final int WIDTH = 600;
+    public static final int HEIGHT = 450;
 
     private TravelBoard tb;
     private JTabbedPane sidebar;
