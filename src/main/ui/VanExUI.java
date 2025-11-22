@@ -32,7 +32,7 @@ public class VanExUI extends JFrame {
     }
 
     //EFFECTS: constructs a GUI travelBoard console with 3 tabs 
-    public VanExUI(){
+    public VanExUI() {
         super("Tia's travelBoard");
         setSize(WIDTH,HEIGHT);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
