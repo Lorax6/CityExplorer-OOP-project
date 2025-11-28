@@ -2,8 +2,13 @@ package ui.tabs;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+
+import model.EventLog;
+import model.Event;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import ui.VanExUI;
 
@@ -30,6 +35,26 @@ public class Tab extends JPanel {
         return controller;
     }
 
+    public JButton quitButton() {
+        JButton quit = new JButton("Quit");
+        quit.addActionListener(new QuitListener());
+        return quit;
+    }
+
+    private class QuitListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            printLog(EventLog.getInstance());
+            System.exit(0);
+        }
+    
+    }
+
+    private void printLog(EventLog el) {
+        for (Event next : el) {
+            System.out.println(next.toString() + "\n");
+        }
+    }
 
 
 }
