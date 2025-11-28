@@ -31,6 +31,7 @@ public class BoardTab extends Tab {
         // mainPanel.add(displayLocations());
         this.add(displayLocations());
         this.add(displayLocationsByCategory());
+        this.add(quitButton());
     }
 
     //MODIFIES: this
@@ -70,8 +71,8 @@ public class BoardTab extends Tab {
             for (Pin p : locations) {
                 sb.append("Location: " + p.getName() + " Category: " + p.getCategory() + " Rating: " + p.getRating());
                 sb.append("\n");    
-                System.out.println("Location: " + p.getName() 
-                        + " Category: " + p.getCategory() + " Rating: " + p.getRating());
+                // System.out.println("Location: " + p.getName() 
+                //         + " Category: " + p.getCategory() + " Rating: " + p.getRating());
                
             }
             currentLocation.setText(sb.toString());
