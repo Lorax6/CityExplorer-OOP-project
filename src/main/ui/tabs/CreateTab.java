@@ -60,7 +60,7 @@ public class CreateTab extends Tab {
         JPanel locationPanel = new JPanel();
         locationPanel.setLayout(new BoxLayout(locationPanel, BoxLayout.Y_AXIS)); 
 
-        JLabel title = new JLabel("Add New Location");
+        JLabel title = new JLabel(ButtonNames.ADDLOCATION.getValue());
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         locationPanel.add(title);
 
