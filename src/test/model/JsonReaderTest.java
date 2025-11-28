@@ -1,11 +1,11 @@
 package model;
 
 
-import model.Category;
-import model.Pin;
-import model.TravelBoard;
+//import model.Category;
+// import model.Pin;
+// import model.TravelBoard;
 import persistance.JsonReader;
-import persistance.JsonWriter;
+//import persistance.JsonWriter;
 
 import org.junit.jupiter.api.Test;
 
@@ -67,32 +67,5 @@ public class JsonReaderTest extends JsonTest {
             fail("Couldn't read from file");
         }
     }
-
-
-    /*
-        "locations": [
-         {
-            "hasVisited": true,
-            "name": "paris baguette",
-            "rating": 0,
-            "category": "CAFE"
-        },
-        {
-            "hasVisited": false,
-            "name": "white spot",
-            "rating": 2.0,
-            "category": "RESTAURANT"
-        },
-        {
-            "hasVisited": false,
-            "name": "Nitobe Garden",
-            "rating": 5,
-            "category": "PARK"
-        }
-    ],
-    "name": "Mia's wishlist"
-    
-    
-    */ 
 
 }
