@@ -50,6 +50,7 @@ public class HomeTab extends Tab {
 
         add(statusBlock);
         placeSaveNLoadBtns();
+        this.add(quitButton());
 
     }
 
@@ -167,9 +168,7 @@ public class HomeTab extends Tab {
                 jsonWriter.close();
 
                 saveMessage.setText("Travel board saved successfully!");
-            }
-
-            
+            } 
         } catch (Exception e) {
             saveMessage.setText("Error saving travel board.");
         }

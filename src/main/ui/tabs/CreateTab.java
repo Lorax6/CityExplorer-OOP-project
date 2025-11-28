@@ -50,6 +50,7 @@ public class CreateTab extends Tab {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.add(locationDetails());
+        panel.add(quitButton());
         return panel;
     }
 
@@ -168,8 +169,8 @@ public class CreateTab extends Tab {
         boolean success = getController().getTravelBoard().addLocation(newPin);
         
         if (success) {
-            System.out.println("Added location.");
-            successMessage(newPin);
+            statusLabel.setText("Added location.");
+            //successMessage(newPin);
         } else {
             statusLabel.setText("Location already exists!");
         }
@@ -190,9 +191,9 @@ public class CreateTab extends Tab {
     }
 
     //EFFECTS: prints out success message if location is added to travel board
-    private void successMessage(Pin newPin) {
-        statusLabel.setText("Added: " + newPin.getName() + " with rating " + newPin.getRating());
-    }
+    // private void successMessage(Pin newPin) {
+    //     statusLabel.setText("Added: " + newPin.getName() + " with rating " + newPin.getRating());
+    // }
 
     //listener for rating slider to update the rating value
     private class RatingSliderListener implements ChangeListener {
