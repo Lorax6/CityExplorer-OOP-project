@@ -85,3 +85,5 @@ Fri Nov 28 13:36:03 PST 2025
 Getting locations in EVENT category
 
 # Phase 4: Task 3 
+
+If I had more time to work on the project, I would implement the Observer pattern because currently, almost every method in TravelBoard calls the EventLog.getInstace().logEvent(...) and this creates a lot of duplicate code and is also prone to some errors because any new modification method could forget to log an event and result in wrong order or not logging the events entirely. If i apply the Observer patter, TravelBoard would be the subject/observable and notify all the observers i.e.EventLog when an event has occured. This way, I don't need to log in manually/hard code everytime a method does something. This refactoring result in decreased coupling and improves cohesion. 
