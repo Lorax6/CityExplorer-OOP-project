@@ -27,3 +27,61 @@
 - You can locate my visual component by clicking the "Your next stop!" button
 - You can save the state of my application by clicking the save button in the home tab
 - You can reload the state of my application by clicking the load button in the home tab
+
+ # Phase 4: Task 2
+
+ Fri Nov 28 13:34:28 PST 2025
+New travel board created: Tia's travelBoard
+
+Fri Nov 28 13:34:32 PST 2025
+Getting all locations from travel board
+
+Fri Nov 28 13:34:33 PST 2025
+New travel board created: Tia's travelBoard
+
+Fri Nov 28 13:34:33 PST 2025
+Added waves coffe with rating 6.0
+
+Fri Nov 28 13:34:33 PST 2025
+Added blue chip with rating 10.0
+
+Fri Nov 28 13:34:33 PST 2025
+Added canada place with rating 5.0
+
+Fri Nov 28 13:34:57 PST 2025
+Added Paris baguete with rating 6.0
+
+Fri Nov 28 13:35:00 PST 2025
+Getting all locations from travel board
+
+Fri Nov 28 13:35:07 PST 2025
+Getting locations in CAFE category
+
+Fri Nov 28 13:35:13 PST 2025
+Getting locations in EVENT category
+
+Fri Nov 28 13:35:19 PST 2025
+Getting locations in BEACH category
+
+Fri Nov 28 13:35:22 PST 2025
+Getting locations in PARK category
+
+Fri Nov 28 13:35:23 PST 2025
+Getting locations in PARK category
+
+Fri Nov 28 13:35:40 PST 2025
+Added Shawn mendes concert with rating 10.0
+
+Fri Nov 28 13:35:45 PST 2025
+Getting all locations from travel board
+
+Fri Nov 28 13:35:56 PST 2025
+Added Joji concert with rating 7.0
+
+Fri Nov 28 13:35:59 PST 2025
+Getting all locations from travel board
+
+Fri Nov 28 13:36:03 PST 2025
+Getting locations in EVENT category
+
+# Phase 4: Task 3 
