@@ -23,6 +23,7 @@ public class TravelBoard implements Writeable {
     public TravelBoard(String name) {
         myBoard = new ArrayList<Pin>();
         this.name = name;
+        EventLog.getInstance().logEvent(new Event("New travel board created: " + this.getName()));
     }
 
     //getters
@@ -48,13 +49,16 @@ public class TravelBoard implements Writeable {
             }
         }
         myBoard.add(pin);
+        EventLog.getInstance().logEvent(new Event("Added " + pin.getName() + " with rating " + pin.getRating()));
         return true;
     }
 
 
     //EFFECTS: returns all Pins(locations with rating, pricing and category) in the corresponding list
     public List<Pin> getLocations() {
+        EventLog.getInstance().logEvent(new Event("Getting all locations from travel board"));
         return myBoard;
+        
     }
 
     //EFFECTS: returns all locations that haven't been visited  - wishlist
@@ -73,10 +77,10 @@ public class TravelBoard implements Writeable {
     //EFFECTS: removes the given location/pin from the given list. 
     //Returns true if successful; false otherwise
     public boolean removeLocation(String name) {
-
         for (Pin locn: myBoard) { 
             if (locn.getName().equals(name)) {
                 myBoard.remove(locn);
+                EventLog.getInstance().logEvent(new Event("Removed  " + locn.getName()));
                 return true;
             }
         }
@@ -95,6 +99,7 @@ public class TravelBoard implements Writeable {
                 specificList.add(p);
             }
         }
+        EventLog.getInstance().logEvent(new Event("Getting locations in " + type.toString() + " category" ));
         return specificList;
     }
 
@@ -102,10 +107,10 @@ public class TravelBoard implements Writeable {
     //MODIFIES: rating of the given location
     //EFFECTS: sets the rating of the given location to the given rating
     public boolean setRating(String name,double rating) {
-
         for (Pin locn: myBoard) {
             if (locn.getName().equals(name)) {
                 locn.setRating(rating);
+                EventLog.getInstance().logEvent(new Event("Set rating of " + rating  + " for " + locn.getName()));
                 return true;
             }
         }
@@ -118,6 +123,7 @@ public class TravelBoard implements Writeable {
         JSONObject json = new JSONObject();
         json.put("name", name);
         json.put("locations", pinsToJson());
+        EventLog.getInstance().logEvent(new Event("Saved data to json file"));
         return json;
 
     }
