@@ -38,6 +38,7 @@ public class Tab extends JPanel {
     public JButton quitButton() {
         JButton quit = new JButton("Quit");
         quit.addActionListener(new QuitListener());
+        quit.setAlignmentX(Component.CENTER_ALIGNMENT);
         return quit;
     }
 
